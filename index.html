@@ -1,0 +1,27 @@
+---
+layout: default
+permalink: /
+---
+{% assign works = site.data.works | sort: 'date' | reverse %}
+<h1 class="sr">Latest work by David Halfpenny</h1>
+<div class="front">
+  <section class="lead">
+    <h2 class="sr">Latest release</h2>
+    {% include work.html work=works.first lead=true %}
+  </section>
+  <aside>
+    <h2>Also new</h2>
+    {% for work in works offset:1 limit:2 %}
+      {% include work.html work=work compact=true %}
+    {% endfor %}
+  </aside>
+</div>
+<div class="bar">
+  <h2>Further reading &amp; viewing</h2>
+  <a href="{{ '/archive/' | relative_url }}">Full archive →</a>
+</div>
+<div class="grid">
+  {% for work in works offset:3 limit:3 %}
+    {% include work.html work=work %}
+  {% endfor %}
+</div>

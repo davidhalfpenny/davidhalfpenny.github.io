@@ -1,0 +1,16 @@
+{% assign item = include.work %}
+<article class="work{% if item.poster %} poster{% endif %}">
+  <div class="art">
+    <img {% unless include.lead %}loading="lazy"{% endunless %} src="{{ '/assets/works/' | append: item.image | relative_url | escape }}" alt="{{ item.alt | escape }}">
+  </div>
+  <div class="copy">
+    {% if include.lead %}<div class="label">✳ &nbsp; The latest</div>{% endif %}
+    <div class="meta">{{ item.medium | escape }} &nbsp; / &nbsp; <time datetime="{{ item.date }}">{{ item.date | date: "%-d %b %Y" }}</time></div>
+    <h3><a href="{{ item.url | escape }}">{{ item.title | escape }}</a></h3>
+    {% unless include.compact %}
+      <p>{{ item.excerpt | escape }}</p>
+      <strong>{% if item.medium == "Short film" or item.medium == "Video" %}Watch on{% else %}Read at{% endif %} {{ item.publication | escape }} ↗</strong>
+      {% if item.credit %}<small>Photo by {{ item.credit | escape }}</small>{% endif %}
+    {% endunless %}
+  </div>
+</article>
