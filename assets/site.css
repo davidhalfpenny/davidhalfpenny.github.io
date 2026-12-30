@@ -1,0 +1,178 @@
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("fonts/AtkinsonHyperlegible-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("fonts/AtkinsonHyperlegible-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("fonts/AtkinsonHyperlegible-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --ink: #241f1c;
+  --paper: #faf6eb;
+  --rust: #a5321b;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: auto;
+  width: min(91%, 1480px);
+  font: 1.15rem/1.45 "Atkinson Hyperlegible", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+a { color: inherit; text-underline-offset: .19em; }
+a:hover, [aria-current] { color: var(--rust); text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--rust); outline-offset: 4px; }
+.sr, .skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+h1, h2, h3 { line-height: 1.05; letter-spacing: -.025em; margin: 0; overflow-wrap: anywhere; }
+h1 { font-size: clamp(2.6rem, 6vw, 6rem); margin: .45em 0; }
+h2 { font-size: clamp(1.5rem, 2.3vw, 2.3rem); }
+h3 { font-size: clamp(1.45rem, 2.1vw, 2.2rem); }
+p { margin: .7em 0; max-width: 65ch; }
+main > p { font-size: 1.25rem; }
+.top, nav, .publication, .bar, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.top { border-bottom: 1px solid; padding: .85rem 0; }
+nav, .bar a { font-size: 1.05rem; font-weight: bold; }
+nav { gap: 1.8rem; }
+nav a:not([aria-current]), .name, .work a { text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.publication { gap: .4rem; }
+.publication img { border-radius: 50%; }
+.name {
+  display: block;
+  text-align: center;
+  font-size: min(12.1vw, 197px);
+  font-weight: bold;
+  letter-spacing: -.055em;
+  line-height: 1.12;
+  border-bottom: 5px double;
+  padding-bottom: .05em;
+}
+footer { margin: 4rem 0 2rem; padding-top: 1.7rem; border-top: 2px solid; }
+
+/* Shared work card. The heading link covers the entire card. */
+.work { position: relative; }
+.work a::after { content: ""; position: absolute; inset: 0; }
+.work:hover h3, .work a:focus-visible { color: var(--rust); text-decoration: underline; }
+.art { aspect-ratio: 1.62; background: #eee7d9; }
+.art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.poster img { object-fit: contain; }
+.meta, .label, #count {
+  font-size: .89rem;
+  line-height: 1.3;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: .065em;
+}
+.meta, .label, strong { color: var(--rust); }
+.meta { margin: 1rem 0 .55rem; }
+small { display: block; margin-top: .4rem; }
+
+/* Front page */
+.front, .lead .work, .grid, .year, .entry .work { display: grid; gap: 2vw; }
+.front { grid-template-columns: 3.1fr 1fr; margin: 2rem 0; }
+.lead .work { grid-template-columns: 1.06fr 1fr; align-items: center; height: 100%; }
+.lead .art { aspect-ratio: .95; }
+.lead .art img { object-fit: cover; }
+.lead h3 { font-size: clamp(2rem, 3.9vw, 4rem); line-height: 1; text-wrap: balance; }
+.label { padding-bottom: .7rem; border-bottom: 1px solid; }
+aside { border-left: 1px solid; padding-left: 2vw; }
+aside h2 { font-size: 1.65rem; font-weight: normal; font-style: italic; }
+aside h3 { font-size: clamp(1.25rem, 1.6vw, 1.75rem); }
+aside .work { margin-top: .85rem; border-top: 1px solid; padding-top: 1rem; }
+aside .art { aspect-ratio: 3; }
+aside .meta { margin: .65rem 0 .35rem; }
+.bar, .year { border-top: 2px solid; margin: 2rem 0 1.5rem; padding-top: 1rem; }
+.grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Archive */
+form { display: grid; grid-template-columns: 2fr 1.45fr 1fr 1fr auto; gap: .75rem; align-items: end; }
+label { min-width: 0; font-weight: bold; }
+input, select, button {
+  display: block;
+  border: 1px solid;
+  border-radius: 0;
+  width: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: normal;
+  padding: .55rem;
+  height: 3rem;
+}
+button { background: var(--ink); color: var(--paper); cursor: pointer; }
+button:hover { background: var(--rust); }
+#count { margin-top: 1.5rem; }
+.year { grid-template-columns: 13% 1fr; }
+.year h2 { color: var(--rust); font-size: 2.5rem; }
+.entry .work { grid-template-columns: 28% 1fr; padding-bottom: 1.3rem; }
+.entry + .entry { border-top: 1px solid; padding-top: 1.3rem; }
+.entry .meta { margin-top: 0; }
+
+@media (max-width: 1050px) {
+  .top i { display: none; }
+  nav { width: 100%; gap: .85rem; }
+  .front { display: block; }
+  aside { border: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  aside h2, form label:first-child { grid-column: 1 / -1; }
+  aside .work { margin: 0; }
+  aside .art { aspect-ratio: 1.8; }
+  form { grid-template-columns: 1.5fr 1fr 1fr auto; }
+}
+@media (max-width: 740px) {
+  body { width: 92%; }
+  .name { line-height: 1.4; }
+  nav { font-size: 1rem; justify-content: center; }
+  .publication { justify-content: center; }
+  .front { margin-top: 1.1rem; }
+  .lead .work, .entry .work, .grid, .year { display: block; }
+  .lead .art { aspect-ratio: 1.35; }
+  .lead .poster .art { aspect-ratio: .95; }
+  .lead h3 { font-size: 2.4rem; }
+  .label, .entry .meta, .year h2 { margin: 1rem 0; }
+  .grid .work { margin-bottom: 2rem; }
+  form { grid-template-columns: 1fr 1fr; }
+  aside .meta { font-size: .8rem; letter-spacing: 0; }
+}
+@media (max-width: 420px) {
+  .publication { width: 100%; }
+  aside { display: block; }
+  aside .work { margin-top: 1rem; }
+}
+/* Intrinsic image widths must not expand grid tracks. */
+.art, .copy, .year > div, .lead, aside, .entry, .work { min-width: 0; }
+.art { width: 100%; overflow: hidden; }
+.year { grid-template-columns: 13% minmax(0, 1fr); }
