@@ -2,6 +2,8 @@
 
 Read README.md first. Use a review branch unless David directs otherwise. Confirm the work is intended for publication. Never commit private drafts, invented facts, test articles or placeholders. GitHub branches are public. A future date does not delay publication.
 
+Keep Subversive Management as a link to its own publication; do not add its individual articles to this archive.
+
 ## Choose one source per work
 
 - Original on davidhalfpenny.com — run `ruby script/new.rb short-stable-slug` or copy `script/original.md` to `writing/short-stable-slug/index.md`. Replace every placeholder. Keep layout original, a quoted ISO date, category, medium and a plain-text excerpt. Use the approved text, preserving voice, spelling and paragraph breaks. Do not repeat the title or excerpt in the body. Start subsections at level two. Never also add the article to _data/works.yml.
