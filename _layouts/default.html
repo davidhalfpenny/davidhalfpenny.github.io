@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ page.excerpt | default: site.description | escape }}">
+  {% if page.layout == "original" %}
+    <meta name="author" content="{{ site.title | escape }}">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="{{ page.title | escape }}">
+    <meta property="og:description" content="{{ page.excerpt | escape }}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    {% if page.image %}<meta property="og:image" content="{{ '/assets/works/' | append: page.image | absolute_url | escape }}">{% endif %}
+  {% endif %}
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | relative_url }}" title="{{ site.title }}">
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
@@ -24,7 +32,7 @@
     <a class="name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
   </header>
   <main id="main">
-    {% if page.title %}<h1>{{ page.title | escape }}</h1>{% endif %}
+    {% if page.title and page.layout != "original" %}<h1>{{ page.title | escape }}</h1>{% endif %}
     {{ content }}
   </main>
   <footer>

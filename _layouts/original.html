@@ -1,0 +1,38 @@
+---
+layout: default
+---
+{% include catalogue.html %}
+<article class="story">
+  <div class="meta">{{ page.category | escape }} &nbsp; / &nbsp; {{ page.medium | escape }}</div>
+  <h1>{{ page.title | escape }}</h1>
+  <p class="standfirst">{{ page.excerpt | escape }}</p>
+  <p class="byline">By <a href="{{ '/about/' | relative_url }}">{{ site.title }}</a> · <time datetime="{{ page.date }}">{{ page.date | date: "%-d %B %Y" }}</time></p>
+  {% if page.image %}
+    <figure>
+      <img src="{{ '/assets/works/' | append: page.image | relative_url | escape }}" alt="{{ page.alt | escape }}">
+      {% if page.credit %}<figcaption>{{ page.credit | escape }}</figcaption>{% endif %}
+    </figure>
+  {% endif %}
+  <div class="prose">{{ content }}</div>
+  <nav class="adjacent" aria-label="Original writing">
+    {% for article in originals %}
+      {% if article.url == page.url %}
+        {% assign older = originals[forloop.index] %}
+        {% if older %}<a href="{{ older.url | relative_url }}">← Previous article<br>{{ older.title | escape }}</a>{% endif %}
+        {% if newer %}<a href="{{ newer.url | relative_url }}">Next article →<br>{{ newer.title | escape }}</a>{% endif %}
+        {% break %}
+      {% endif %}
+      {% assign newer = article %}
+    {% endfor %}
+  </nav>
+</article>
+{% assign related = works | where: "category", page.category | where_exp: "entry", "entry.url != page.url" %}
+<div class="bar">
+  {% if related.size > 0 %}<h2>More in {{ page.category | escape }}</h2>{% endif %}
+  <a href="{{ '/archive/' | relative_url }}">Full archive →</a>
+</div>
+<div class="grid">
+  {% for work in related limit:3 %}
+    {% include work.html work=work %}
+  {% endfor %}
+</div>

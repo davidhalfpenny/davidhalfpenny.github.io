@@ -176,3 +176,46 @@ button:hover { background: var(--rust); }
 .art, .copy, .year > div, .lead, aside, .entry, .work { min-width: 0; }
 .art { width: 100%; overflow: hidden; }
 .year { grid-template-columns: 13% minmax(0, 1fr); }
+
+/* Original articles and the cover used when no artwork is supplied. */
+.letterpress {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: var(--rust);
+  color: var(--paper);
+  font-size: clamp(2rem, 5vw, 5rem);
+  font-weight: bold;
+  line-height: 1;
+  letter-spacing: -.09em;
+}
+aside .letterpress { font-size: 2rem; }
+.story {
+  margin: clamp(2rem, 5vw, 5rem) auto 0;
+  max-width: 66ch;
+  font-size: clamp(1.18rem, 1rem + .4vw, 1.42rem);
+  line-height: 1.62;
+  overflow-wrap: anywhere;
+}
+.story h1 { font-size: clamp(2.35rem, 5.4vw, 4.8rem); text-wrap: balance; margin: .3em 0; }
+.standfirst { font-size: 1.18em; line-height: 1.35; font-style: italic; }
+.byline { border-block: 1px solid; padding: .7rem 0; font-size: 1.05rem; }
+.story figure { width: fit-content; max-width: 100%; margin: 1.6em auto; }
+.story img, .story video { display: block; max-width: 100%; height: auto; margin: auto; }
+.story figure img { max-height: 70vh; object-fit: contain; }
+.story figcaption { font-size: 1rem; margin-top: .35em; }
+.prose iframe { width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; }
+.prose p { margin: 1.2em 0; }
+.prose h2, .prose h3 { margin: 1.6em 0 .6em; }
+.prose blockquote { margin: 1.4em 0; padding-left: 1em; border-left: 4px solid var(--rust); font-style: italic; }
+.prose pre, .prose table { display: block; overflow-x: auto; }
+.adjacent a { max-width: 29ch; color: var(--rust); padding-block: 1em; }
+.adjacent a:hover { text-decoration: underline; }
+
+
+@media (min-width: 1051px) {
+  .with-source { grid-template-columns: 2fr 1.45fr 1fr .8fr 1fr auto; }
+}
+@media (min-width: 741px) and (max-width: 1050px) {
+  .with-source { grid-template-columns: 1.45fr 1fr .8fr 1fr auto; }
+}

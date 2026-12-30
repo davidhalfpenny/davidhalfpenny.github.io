@@ -1,0 +1,2 @@
+{% assign originals = site.pages | where: "layout", "original" | sort: "date" | reverse %}
+{% assign works = site.data.works | concat: originals | sort: "date" | reverse %}
