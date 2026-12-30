@@ -26,7 +26,7 @@ Use existing category and medium names where possible. Comedy entries appear at 
 
 ## Local review
 
-With Ruby and Bundler installed, run these commands from the repository root.
+Use Ruby 3.3 and Bundler for the Pages dependency set. Run these commands from the repository root.
 
 ```sh
 ruby script/check.rb
@@ -35,7 +35,17 @@ bundle exec jekyll build
 bundle exec jekyll serve
 ```
 
-Open http://localhost:4000/ and /archive/. Try combining filters and resetting them. The local Gemfile uses Jekyll 4.4. GitHub Pages uses its managed build environment. The site uses standard Liquid templates and jekyll-sitemap.
+Open http://localhost:4000/ and /archive/. Try combining filters and resetting them. The github-pages gem selects the Jekyll and plugin versions for local builds. Keep it aligned with the [Pages dependency versions](https://pages.github.com/versions/). The site uses standard Liquid templates and jekyll-sitemap.
+
+### Ruby 4 preview
+
+The Pages 232 dependencies require Ruby below 4. For a visual preview on Ruby 4, use the separate Jekyll 4.4 Gemfile. In PowerShell, set the following variable before running the commands above. Use a new shell afterwards to restore the default Gemfile.
+
+```powershell
+$env:BUNDLE_GEMFILE = (Resolve-Path script/preview.gemfile).Path
+```
+
+The preview uses a different Jekyll version. Verify production compatibility in the GitHub Pages build log.
 
 ## Site structure
 

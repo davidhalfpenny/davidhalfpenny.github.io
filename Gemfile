@@ -1,4 +1,4 @@
 source "https://rubygems.org"
 
-gem "jekyll", "~> 4.4"
-gem "jekyll-sitemap"
+# Let GitHub Pages select compatible versions of Jekyll and its plugins.
+gem "github-pages", "~> 232", group: :jekyll_plugins
