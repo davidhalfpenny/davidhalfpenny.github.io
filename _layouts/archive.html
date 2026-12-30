@@ -1,14 +1,15 @@
 ---
 layout: default
 ---
-{% assign works = site.data.works | sort: "date" | reverse %}
+{% include catalogue.html %}
 {% if page.strand == 'comedy' %}
   {% assign works = works | where: "category", "Comedy" %}
 {% elsif page.strand == 'other' %}
   {% assign works = works | where_exp: "work", "work.category != 'Comedy'" %}
 {% endif %}
 {% if page.strand %}<p><a href="{{ '/archive/' | relative_url }}">See the complete archive →</a></p>{% endif %}
-<form hidden id="filters" role="search">
+{% assign local_articles = works | where: "layout", "original" %}
+<form {% if local_articles.size > 0 %}class="with-source" {% endif %}hidden id="filters" role="search">
   <label>Search<input type="search" name="q" placeholder="Title, topic or publication"></label>
   {% assign fields = "category,medium,year" | split: "," %}
   {% for field in fields %}
@@ -16,6 +17,9 @@ layout: default
       <select name="{{ field }}"><option value="">All</option></select>
     </label>
   {% endfor %}
+  {% if local_articles.size > 0 %}
+    <label>Source<select name="source"><option value="">All</option></select></label>
+  {% endif %}
   <button type="reset">Reset</button>
 </form>
 <p id="count" role="status">{{ works.size }} works · Newest first</p>
@@ -25,7 +29,7 @@ layout: default
     {% unless forloop.first %}</div></section>{% endunless %}
     <section class="year"><h2>{{ year }}</h2><div>
   {% endif %}
-  <div class="entry" data-year="{{ year }}" data-category="{{ work.category | escape }}" data-medium="{{ work.medium | escape }}">
+  <div class="entry" data-source="{% if work.layout == 'original' %}Original{% else %}External{% endif %}" data-year="{{ year }}" data-category="{{ work.category | escape }}" data-medium="{{ work.medium | escape }}">
     {% include work.html work=work %}
   </div>
   {% assign previous = year %}

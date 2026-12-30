@@ -3,7 +3,7 @@ layout: null
 sitemap: false
 ---
 <?xml version="1.0" encoding="utf-8"?>
-{% assign works = site.data.works | sort: "date" | reverse %}
+{% include catalogue.html %}
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>{{ site.title }}</title>
   <author><name>{{ site.title }}</name></author>
@@ -14,8 +14,8 @@ sitemap: false
   {% for work in works limit:30 %}
   <entry>
     <title>{{ work.title | xml_escape }}</title>
-    <id>{{ work.url | xml_escape }}</id>
-    <link href="{{ work.url | xml_escape }}"/>
+    <id>{{ work.url | absolute_url | xml_escape }}</id>
+    <link href="{{ work.url | absolute_url | xml_escape }}"/>
     <updated>{{ work.date }}T00:00:00Z</updated>
     <summary>{{ work.excerpt | xml_escape }}</summary>
   </entry>
