@@ -43,7 +43,7 @@ writing:
     publication: "Robot Butt"
     excerpt: "A warning about the dwindling population of Daves, and what that means for the future of the barbecue."
     url: "https://www.robotbutt.com/2025/05/27/daves-are-going-extinct/"
-    image_path: "/assets/images/bio-photo.jpg"
+    image_path: "/assets/images/Headshot.jpg"
     alt: "David Halfpenny"
 ---
 
